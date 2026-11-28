@@ -1,0 +1,1 @@
+{"replicas": [{"id": 0, "num_layers": 32, "num_q_heads": 32, "num_kv_heads": 32, "embedding_dim": 4096, "mlp_hidden_dim": 11008, "use_gated_mlp": true, "vocab_size": 32768, "num_pipeline_stages": 1, "num_tensor_parallel_workers": 1}]}

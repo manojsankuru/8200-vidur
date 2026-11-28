@@ -1,0 +1,4 @@
+results/**/chrome_trace.json
+results/**/event_trace.json
+results/**/plots/*.png
+results/qps_sweep/_failed/
