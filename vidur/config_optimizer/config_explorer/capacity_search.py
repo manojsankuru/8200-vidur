@@ -3,6 +3,8 @@ import glob
 import os
 import platform
 import shlex
+import sys
+from pathlib import Path
 from subprocess import Popen
 
 import pandas as pd
@@ -48,6 +50,12 @@ class CapacitySearch:
         self,
         scheduler_config: SimulationConfig,
     ):
+        if platform.system() == "Windows":
+            python = Path(sys.executable).as_posix()
+            command = f"{python} -m vidur.main {scheduler_config.to_args()}"
+            logger.debug(f"Running command: {command}")
+            return command
+
         cpu_affinity_command = ""
         if self.cpu_core_id is not None and platform.system() != "Darwin":
             cpu_affinity_command = f"taskset --cpu-list {self.cpu_core_id}"

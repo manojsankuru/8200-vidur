@@ -12,6 +12,9 @@ def get_ip() -> str:
     if platform.system() == "Darwin":
         return "127.0.0.1"
 
+    if platform.system() == "Windows":
+        return ray.util.get_node_ip_address()
+
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.settimeout(0)
     try:

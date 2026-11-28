@@ -38,7 +38,6 @@ class TraceConfig:
             "request_generator_config_type": "synthetic",
             "length_generator_config_type": "trace",
             "interval_generator_config_type": "poisson",
-            "synthetic_request_generator_config_max_tokens": self.max_seq_len,
             "trace_request_length_generator_config_max_tokens": self.max_seq_len,
             "zipf_request_length_generator_config_max_tokens": self.max_seq_len,
             "uniform_request_length_generator_config_max_tokens": self.max_seq_len,
@@ -57,14 +56,18 @@ class ClusterConfig:
     device: str
     num_gpus: int
     gpus_per_node: int
+    network_device: Optional[str] = None
 
     def get_key(self):
         return self.device
 
     def to_config_dict(self):
-        return {
+        config = {
             "replica_config_device": self.device,
         }
+        if self.network_device is not None:
+            config["replica_config_network_device"] = self.network_device
+        return config
 
 
 @dataclass
